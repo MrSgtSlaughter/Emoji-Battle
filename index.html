@@ -653,6 +653,11 @@
 
     <canvas id="minimap" class="hidden"></canvas>
 
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="1.mp3" type="audio/mpeg">
+    </audio>
+
     <div id="respawnOverlay" class="hidden">
         <h2>☠️ SENT TO THE GRAVEYARD! ☠️</h2>
         <div class="countdown" id="respawnCountdown">15</div>
@@ -1903,6 +1908,11 @@
 
             gameStarted = true;
             lastUpdate = Date.now();
+
+            // Start background music
+            const bgMusic = document.getElementById('bgMusic');
+            bgMusic.volume = 0.3;
+            bgMusic.play().catch(e => console.log('Music autoplay blocked:', e));
 
             const arenaLetter = currentRoom.split('-')[1].toUpperCase();
             speakText(`Welcome ${playerName} to Arena ${arenaLetter}! Collide with other players to battle. Answer questions correctly and quickly to knock them out!`);
